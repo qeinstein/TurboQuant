@@ -101,3 +101,5 @@ Full perplexity numbers: run `quality_benchmark.py`.
 The original TurboQuant paper fixes the QJL sketch matrix at S ∈ ℝ^(d×d) (m = d) and does not vary this. The QJL paper shows theoretically that error scales as 1/√m but only uses m = d in experiments. Neither paper nor PolarQuant explores m > d in practice.
 
 Doubling the sketch size to m = 2d cuts the perplexity gap at 4-bit keys from +21.11 to +9.83 — less than half the quality loss. The tradeoff is a 2× larger S matrix and slightly more compute at inference. This does not appear in any of the three source papers.
+
+**Follow-up:** [turbo-exp](https://github.com/qeinstein/turbo-exp) extends this experiment and tests whether a larger sketch is worth the extra cache storage it needs. The improvement is real when key and value precision stay fixed, but at the same total cache size, larger sketches consistently did worse than spending those bytes on more precise keys and values.
